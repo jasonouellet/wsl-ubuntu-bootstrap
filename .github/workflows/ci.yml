@@ -266,13 +266,13 @@ jobs:
           echo "SONAR_ARGS=$ARGS" >> "$GITHUB_ENV"
 
       - name: Run SonarCloud scan with SARIF imports
-        if: ${{ env.SONAR_TOKEN != '' }}
+        if: ${{ vars.SONAR_TOKEN != '' }}
         uses: SonarSource/sonarqube-scan-action@d209202bc7d53ff1cc128f7f907dac145c9d6ae9 # v8.3.0
         with:
           args: ${{ env.SONAR_ARGS }}
 
       - name: Skip SonarCloud scan when token is unavailable
-        if: ${{ env.SONAR_TOKEN == '' }}
+        if: ${{ vars.SONAR_TOKEN == '' }}
         run: |
           echo "SONAR_TOKEN is not configured for this workflow run."
           echo "Skipping SonarCloud scan (expected for forks or repos without the secret)."
